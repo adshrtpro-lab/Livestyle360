@@ -1,0 +1,10 @@
+{
+  "firestore": [
+    {
+      "database": "ai-studio-livestyle360inde-6d1b7c5f-fb2c-4ed3-b626-ef5f30ee2f69",
+      "rules": "firestore.rules",
+      "indexes": "firestore.indexes.json"
+    }
+  ]
+}
+

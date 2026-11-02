@@ -1,0 +1,98 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global Default-Deny Safety Net
+    // Option B Server-Mediated Architecture: All application reads and writes flow exclusively
+    // through the Express backend using the GA `@google-cloud/firestore` server SDK.
+    // Direct browser/client Firestore reads and writes are denied across all collections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 1. Articles Collection (Server-mediated via GET /api/public/editorial and POST/DELETE /api/admin/articles)
+    match /articles/{articleId} {
+      allow read, write: if false;
+    }
+
+    // 1B. Article Slug Reservations Collection (Atomic server-side deterministic slug uniqueness locks)
+    match /articleSlugReservations/{slug} {
+      allow read, write: if false;
+    }
+
+    // 2. Categories Collection (Server-mediated via GET /api/public/editorial and POST /api/admin/categories)
+    match /categories/{categoryId} {
+      allow read, write: if false;
+    }
+
+    // 3. Authors Collection (Server-mediated via GET /api/public/editorial and POST /api/admin/authors)
+    match /authors/{authorId} {
+      allow read, write: if false;
+    }
+
+    // 3B. Media Assets Collection (Server-mediated via POST /api/admin/media)
+    match /mediaAssets/{mediaId} {
+      allow read, write: if false;
+    }
+
+    // 4. Site Settings Collection (Server-mediated via GET /api/public/editorial and POST /api/admin/sync-config)
+    match /siteSettings/{settingId} {
+      allow read, write: if false;
+    }
+
+    // 5. Provider Registry Collection (Server-mediated Admin-Only)
+    match /providerRegistry/{providerId} {
+      allow read, write: if false;
+    }
+
+    // 6. Sponsored Opportunities Collection (Server-mediated via GET /api/opportunities and POST /api/admin/sync-config)
+    match /sponsoredOpportunities/{opportunityId} {
+      allow read, write: if false;
+    }
+
+    // 6B. Opportunity Verification Secrets Collection (AUD-06: Strictly Server-Only; never public)
+    match /opportunityVerificationSecrets/{opportunityId} {
+      allow read, write: if false;
+    }
+
+    // 6C. Opportunity Participant Locks Collection (Atomic server-side per-opportunity completion locks)
+    match /opportunityParticipantLocks/{lockId} {
+      allow read, write: if false;
+    }
+
+    // 7. Task Sessions Collection (AUD-04 / AUD-07: Strictly Server-Only)
+    match /taskSessions/{sessionId} {
+      allow read, write: if false;
+    }
+
+    // 8. Task Completions Collection (Strictly Server-Only)
+    match /taskCompletions/{completionId} {
+      allow read, write: if false;
+    }
+
+    // 9. Completion Receipts Collection (AUD-07: Strictly Server-Only; public lookup must go through POST /api/receipts/lookup)
+    match /completionReceipts/{receiptId} {
+      allow read, write: if false;
+    }
+
+    // 10. Admin Users Collection (Strictly Server-Only)
+    match /adminUsers/{uid} {
+      allow read, write: if false;
+    }
+
+    // 11. Audit Logs Collection (Server-Only Append-Only)
+    match /auditLogs/{logId} {
+      allow read, write: if false;
+    }
+
+    // 12. Security Events Collection (Server-Only Append-Only)
+    match /securityEvents/{eventId} {
+      allow read, write: if false;
+    }
+
+    // 13. Rate Limits Collection (AUD-04 / AUD-09: Server SDK Only; never accessible to any client)
+    match /rateLimits/{bucketId} {
+      allow read, write: if false;
+    }
+  }
+}

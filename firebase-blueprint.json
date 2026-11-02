@@ -1,0 +1,502 @@
+{
+  "entities": {
+    "Article": {
+      "title": "Article",
+      "description": "Public editorial article or draft managed in the Livestyle360 CMS.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "slug": { "type": "string", "minLength": 3, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "excerpt": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "body": { "type": "string", "minLength": 20, "maxLength": 50000 },
+        "featuredImage": { "type": "string", "maxLength": 1000 },
+        "imageAlt": { "type": "string", "minLength": 3, "maxLength": 250 },
+        "categorySlug": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "tags": { "type": "array", "description": "Up to 10 editorial tags" },
+        "authorSlug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "status": { "type": "string", "enum": ["DRAFT", "SCHEDULED", "PUBLISHED", "ARCHIVED"] },
+        "isFeatured": { "type": "boolean" },
+        "isDemoContent": { "type": "boolean" },
+        "seoTitle": { "type": "string", "maxLength": 180 },
+        "metaDescription": { "type": "string", "maxLength": 320 },
+        "canonicalUrl": { "type": "string", "maxLength": 500 },
+        "editorialNotes": { "type": "string", "maxLength": 2000 },
+        "readingTimeMinutes": { "type": "number" },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "slug",
+        "excerpt",
+        "body",
+        "imageAlt",
+        "categorySlug",
+        "authorSlug",
+        "status",
+        "isFeatured",
+        "isDemoContent",
+        "readingTimeMinutes",
+        "publishedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Editorial section taxonomy for Livestyle360.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "leadKicker": { "type": "string", "maxLength": 80 },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "description", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "Author": {
+      "title": "Author",
+      "description": "Public editorial author biography and credentials.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "roleTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "bio": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "beats": { "type": "array", "description": "Up to 8 coverage beats" },
+        "isDemoProfile": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "roleTitle", "bio", "isDemoProfile", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global site configuration and emergency sponsored subsystem kill switch.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "domain": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "sponsoredSubsystemEnabled": { "type": "boolean" },
+        "sponsoredKillSwitchReason": { "type": "string", "maxLength": 500 },
+        "analyticsEnabled": { "type": "boolean" },
+        "editorialContactEmail": { "type": "string", "maxLength": 150 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "siteName",
+        "domain",
+        "sponsoredSubsystemEnabled",
+        "sponsoredKillSwitchReason",
+        "analyticsEnabled",
+        "editorialContactEmail",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "ProviderRegistry": {
+      "title": "ProviderRegistry",
+      "description": "Registry of advertising and offer providers with approval status and compliance rules.",
+      "type": "object",
+      "properties": {
+        "providerId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["DISABLED", "PENDING_REVIEW", "APPROVED", "SUSPENDED"] },
+        "permittedTrafficSources": { "type": "array", "description": "Up to 10 traffic source codes" },
+        "permittedPlacements": { "type": "array", "description": "Up to 10 placement identifiers" },
+        "incentivesPermitted": { "type": "boolean" },
+        "socialTrafficPermitted": { "type": "boolean" },
+        "redirectRestrictions": { "type": "string", "maxLength": 500 },
+        "verificationMethod": { "type": "string", "enum": ["SERVER_CALLBACK_SIGNED", "EDITORIAL_COMPREHENSION_QUIZ", "PARTNER_CODE_ATTESTATION", "UNVERIFIED_MANUAL_ONLY"] },
+        "writtenApprovalReference": { "type": "string", "maxLength": 250 },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "providerId",
+        "name",
+        "status",
+        "incentivesPermitted",
+        "socialTrafficPermitted",
+        "redirectRestrictions",
+        "verificationMethod",
+        "writtenApprovalReference",
+        "adminNotes",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SponsoredOpportunity": {
+      "title": "SponsoredOpportunity",
+      "description": "Optional, clearly disclosed sponsored opportunity bound to an approved provider. Public documents never include expectedVerificationAnswer (AUD-06).",
+      "type": "object",
+      "properties": {
+        "opportunityId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 3, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "providerId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "providerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "providerStatus": { "type": "string", "enum": ["DISABLED", "PENDING_REVIEW", "APPROVED", "SUSPENDED"] },
+        "title": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 15, "maxLength": 1500 },
+        "activityType": { "type": "string", "enum": ["RESEARCH_BRIEF_REVIEW", "PRODUCT_FEEDBACK_CHECKLIST", "SPONSORED_GUIDE_ATTESTATION", "EXTERNAL_OFFER_CALLBACK"] },
+        "eligibilityConditions": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "permittedTrafficSources": { "type": "array", "description": "Up to 10 traffic sources" },
+        "incentivesPermitted": { "type": "boolean" },
+        "socialTrafficPermitted": { "type": "boolean" },
+        "destinationUrl": { "type": "string", "maxLength": 500 },
+        "redirectBehavior": { "type": "string", "maxLength": 300 },
+        "completionRequirements": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "verificationMethod": { "type": "string", "enum": ["SERVER_CALLBACK_SIGNED", "EDITORIAL_COMPREHENSION_QUIZ", "PARTNER_CODE_ATTESTATION", "UNVERIFIED_MANUAL_ONLY"] },
+        "verificationPrompt": { "type": "string", "maxLength": 500 },
+        "rewardAmount": { "type": "number" },
+        "rewardCurrency": { "type": "string", "minLength": 3, "maxLength": 8 },
+        "dailyLimit": { "type": "number" },
+        "perUserLimit": { "type": "number" },
+        "termsAndDisclosure": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "approvalStatus": { "type": "string", "enum": ["DISABLED", "PENDING_REVIEW", "APPROVED", "SUSPENDED"] },
+        "enabled": { "type": "boolean" },
+        "isDemoOpportunity": { "type": "boolean" },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "opportunityId",
+        "slug",
+        "providerId",
+        "providerName",
+        "providerStatus",
+        "title",
+        "description",
+        "activityType",
+        "eligibilityConditions",
+        "incentivesPermitted",
+        "socialTrafficPermitted",
+        "completionRequirements",
+        "verificationMethod",
+        "rewardAmount",
+        "rewardCurrency",
+        "dailyLimit",
+        "perUserLimit",
+        "termsAndDisclosure",
+        "approvalStatus",
+        "enabled",
+        "isDemoOpportunity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OpportunityVerificationSecret": {
+      "title": "OpportunityVerificationSecret",
+      "description": "Private server/admin-only task verification expected answer record (AUD-06).",
+      "type": "object",
+      "properties": {
+        "opportunityId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "verificationMethod": { "type": "string", "enum": ["SERVER_CALLBACK_SIGNED", "EDITORIAL_COMPREHENSION_QUIZ", "PARTNER_CODE_ATTESTATION", "UNVERIFIED_MANUAL_ONLY"] },
+        "expectedVerificationAnswer": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["opportunityId", "verificationMethod", "expectedVerificationAnswer", "updatedAt"]
+    },
+    "TaskSession": {
+      "title": "TaskSession",
+      "description": "Server-validated task participation session with explicit state transitions.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "opportunityId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "opportunitySlug": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "opportunityTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "providerId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "participantSessionKey": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "trafficSource": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "status": { "type": "string", "enum": ["CREATED", "IN_PROGRESS", "AWAITING_VERIFICATION", "VERIFIED", "FAILED", "EXPIRED", "UNDER_REVIEW", "CANCELLED"] },
+        "verificationMethod": { "type": "string", "maxLength": 64 },
+        "minimumDwellSeconds": { "type": "number" },
+        "startedAtMs": { "type": "number" },
+        "expiresAtMs": { "type": "number" },
+        "verifiedAt": { "type": "string", "maxLength": 64 },
+        "receiptId": { "type": "string", "maxLength": 128 },
+        "failureReason": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "sessionId",
+        "opportunityId",
+        "opportunitySlug",
+        "opportunityTitle",
+        "providerId",
+        "participantSessionKey",
+        "trafficSource",
+        "status",
+        "verificationMethod",
+        "minimumDwellSeconds",
+        "startedAtMs",
+        "expiresAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TaskCompletion": {
+      "title": "TaskCompletion",
+      "description": "Immutable evidence record of a verified task completion.",
+      "type": "object",
+      "properties": {
+        "completionId": { "type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "opportunityId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "providerId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "verificationMethod": { "type": "string", "maxLength": 64 },
+        "evidenceSummary": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "receiptId": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "completionId",
+        "sessionId",
+        "opportunityId",
+        "providerId",
+        "verificationMethod",
+        "evidenceSummary",
+        "receiptId",
+        "completedAt"
+      ]
+    },
+    "CompletionReceipt": {
+      "title": "CompletionReceipt",
+      "description": "Cryptographic task receipt record for manual payment reconciliation (server/admin-only in Firestore; public access strictly via rate-limited token verification endpoint).",
+      "type": "object",
+      "properties": {
+        "receiptId": { "type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "publicLookupCode": { "type": "string", "minLength": 8, "maxLength": 64, "pattern": "^[A-Z0-9\\-]+$" },
+        "tokenHash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "tokenLastFour": { "type": "string", "minLength": 4, "maxLength": 4 },
+        "sessionId": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "opportunityId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "opportunityTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "providerId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "rewardAmount": { "type": "number" },
+        "rewardCurrency": { "type": "string", "minLength": 3, "maxLength": 8 },
+        "status": { "type": "string", "enum": ["PENDING_PAYMENT", "UNDER_REVIEW", "PAID", "REJECTED", "EXPIRED"] },
+        "externalPaymentReference": { "type": "string", "maxLength": 200 },
+        "reconciledBy": { "type": "string", "maxLength": 150 },
+        "reconciledAt": { "type": "string", "maxLength": 64 },
+        "rejectionReason": { "type": "string", "maxLength": 500 },
+        "adminAuditNote": { "type": "string", "maxLength": 1000 },
+        "expiresAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "receiptId",
+        "publicLookupCode",
+        "tokenHash",
+        "tokenLastFour",
+        "sessionId",
+        "opportunityId",
+        "opportunityTitle",
+        "providerId",
+        "rewardAmount",
+        "rewardCurrency",
+        "status",
+        "expiresAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator record verified against server and Firestore rules.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 4, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 180 },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "EDITOR", "COMPLIANCE_AUDITOR"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only administrative audit log entry.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "minLength": 6, "maxLength": 128 },
+        "actorUid": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "actorEmail": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "action": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "targetType": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logId", "actorUid", "actorEmail", "action", "targetType", "targetId", "summary", "createdAt"]
+    },
+    "SecurityEvent": {
+      "title": "SecurityEvent",
+      "description": "Append-only security telemetry for rate limits, invalid tokens, or unauthorized attempts.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "minLength": 6, "maxLength": 128 },
+        "severity": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "eventType": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "details": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "severity", "eventType", "details", "createdAt"]
+    },
+    "RateLimitRecord": {
+      "title": "RateLimitRecord",
+      "description": "Durable server-managed rate limit counter bucket keyed by HMAC-SHA256 hash (AUD-04 / AUD-09).",
+      "type": "object",
+      "properties": {
+        "bucketId": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "scope": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "count": { "type": "number" },
+        "windowStartMs": { "type": "number" },
+        "expiresAtMs": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bucketId", "scope", "count", "windowStartMs", "expiresAtMs", "updatedAt"]
+    },
+    "ParticipantOpportunityLock": {
+      "title": "ParticipantOpportunityLock",
+      "description": "Server-authoritative atomic per-opportunity participant lock record keyed by HMAC-SHA256 hash of server-issued participant cookie and opportunityId.",
+      "type": "object",
+      "properties": {
+        "lockId": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "opportunityId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "participantHash": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "verifiedCount": { "type": "number" },
+        "activeSessionId": { "type": "string", "maxLength": 128 },
+        "activeSessionExpiresAtMs": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "lockId",
+        "opportunityId",
+        "participantHash",
+        "verifiedCount",
+        "activeSessionId",
+        "activeSessionExpiresAtMs",
+        "updatedAt"
+      ]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Server-mediated CMS SVG preset media asset registration with mandatory accessible alt text.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "altText": { "type": "string", "minLength": 5, "maxLength": 250 },
+        "categorySlug": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "svgPreset": { "type": "string", "minLength": 5, "maxLength": 80 },
+        "mimeType": { "type": "string", "enum": ["image/svg+xml"] },
+        "sizeBytes": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "altText",
+        "categorySlug",
+        "svgPreset",
+        "mimeType",
+        "sizeBytes",
+        "createdBy",
+        "createdAt"
+      ]
+    },
+    "ArticleSlugReservation": {
+      "title": "ArticleSlugReservation",
+      "description": "Server-authoritative atomic article slug reservation keyed by normalized slug.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 3, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "articleId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 180 }
+      },
+      "required": ["slug", "articleId", "updatedAt", "updatedBy"]
+    }
+  },
+  "firestore": {
+    "/articles/{articleId}": {
+      "schema": "Article",
+      "description": "Server-mediated editorial articles; public reads via GET /api/public/editorial, admin writes via POST/DELETE /api/admin/articles. Direct browser client access denied."
+    },
+    "/articleSlugReservations/{slug}": {
+      "schema": "ArticleSlugReservation",
+      "description": "Server-only deterministic slug reservation documents enforcing atomic article slug uniqueness across concurrent transactions."
+    },
+    "/categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Server-mediated editorial categories; public reads via GET /api/public/editorial, admin writes via POST /api/admin/categories. Direct browser client access denied."
+    },
+    "/authors/{authorId}": {
+      "schema": "Author",
+      "description": "Server-mediated author profiles; public reads via GET /api/public/editorial, admin writes via POST /api/admin/authors. Direct browser client access denied."
+    },
+    "/mediaAssets/{mediaId}": {
+      "schema": "MediaAsset",
+      "description": "Server-mediated CMS media assets; admin writes via POST /api/admin/media. Direct browser client access denied."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": "SiteSettings",
+      "description": "Server-mediated site configuration and kill switch status; direct browser client access denied."
+    },
+    "/providerRegistry/{providerId}": {
+      "schema": "ProviderRegistry",
+      "description": "Server-mediated admin-only registry of advertising and offer providers; direct browser client access denied."
+    },
+    "/sponsoredOpportunities/{opportunityId}": {
+      "schema": "SponsoredOpportunity",
+      "description": "Server-mediated sponsored opportunities; never includes expectedVerificationAnswer; direct browser client access denied."
+    },
+    "/opportunityVerificationSecrets/{opportunityId}": {
+      "schema": "OpportunityVerificationSecret",
+      "description": "Server-only collection storing expectedVerificationAnswer secrets (AUD-06); direct browser client access denied."
+    },
+    "/opportunityParticipantLocks/{lockId}": {
+      "schema": "ParticipantOpportunityLock",
+      "description": "Server-only atomic per-opportunity participant completion locks; direct browser client access denied."
+    },
+    "/taskSessions/{sessionId}": {
+      "schema": "TaskSession",
+      "description": "Server-only task sessions (AUD-04 / AUD-07); direct browser client access denied."
+    },
+    "/taskCompletions/{completionId}": {
+      "schema": "TaskCompletion",
+      "description": "Server-only immutable task completion evidence records; direct browser client access denied."
+    },
+    "/completionReceipts/{receiptId}": {
+      "schema": "CompletionReceipt",
+      "description": "Server-only completion receipts; public lookup handled exclusively via rate-limited POST /api/receipts/lookup requiring the full secret completion token (AUD-07 / AUD-09); direct browser client access denied."
+    },
+    "/adminUsers/{uid}": {
+      "schema": "AdminUser",
+      "description": "Server-only admin authorization table; direct browser client access denied."
+    },
+    "/auditLogs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Server-only append-only administrative audit logs; direct browser client access denied."
+    },
+    "/securityEvents/{eventId}": {
+      "schema": "SecurityEvent",
+      "description": "Server-only append-only security event logs; direct browser client access denied."
+    },
+    "/rateLimits/{bucketId}": {
+      "schema": "RateLimitRecord",
+      "description": "Server-only rate limit buckets accessed exclusively via @google-cloud/firestore server SDK."
+    }
+  }
+}

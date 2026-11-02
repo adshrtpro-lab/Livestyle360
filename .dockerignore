@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-server
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+coverage
+.DS_Store
+src/lib/domainRules.test.ts
+firestore.rules
+DRAFT_firestore.rules
+firestore.indexes.json
+firebase-blueprint.json

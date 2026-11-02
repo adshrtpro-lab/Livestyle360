@@ -1,0 +1,6 @@
+{
+  "name": "Livestyle360 — Independent Digital Publication & Editorial Guides",
+  "description": "Original journalism, practical guides across technology, careers, personal finance, lifestyle, and entertainment, plus transparent sponsored opportunities on Livestyle360.com.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
